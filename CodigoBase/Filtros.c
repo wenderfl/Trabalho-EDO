@@ -163,10 +163,32 @@ void filtroSobel(Imagem *img){
  * @param img Ponteiro para a imagem a ser filtrada
  */
 void deteccaoBordasLaplace(Imagem *img) {
-    AVISO(Filtros.c: Ainda não implementei a função 'deteccaoBordasLaplace'); //Retire esssa mensagem ao implementar a fução
+    //AVISO(Filtros.c: Ainda não implementei a função 'deteccaoBordasLaplace'); //Retire esssa mensagem ao implementar a fução
+    int valores[8] = {
+        0, -1, 0,
+        -1, 0, -1,
+        0, -1, 0,
+    }
 
-    // Com você :)
-    
+    int altura = obtemAltura(img);
+    int largura = obtemLargura(img);
+    Imagem *novaImg = copiaImagem(img);
+
+    for (int i = 0;  i < altura; i++) { // Coluna
+        for (int l = 0; l < largura; l++) { // LINHA
+
+
+            for(int j=0; j<3; j++){
+                if(g[j] < 0) g[j]=0;
+                if(g[j] > 255) g[j]=255;
+            }
+
+            recolorePixel(img, i, l, filtro);
+        }
+    }
+
+
+    liberaImagem(novaImg); 
 }
 
 /**
