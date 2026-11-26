@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <stdbool.h>
 
 #include "Imagem.h"
 #include "Filtros.h"
@@ -115,6 +116,22 @@ int *gX(Imagem *img, Posicao pos, int largura, int altura){
     return gx;
 }
 
+Cor *valorAbsoluto(int *cor){
+    for(int i=0; i<3; i++){
+        if(cor[i] < 0) 
+            cor[i]=(-1)*cor[i];
+        if(cor[i] > 255) 
+            cor[i]=255;
+    }
+
+    Cor *filtro = calloc(1, sizeof(Cor));
+    filtro->r = cor[0];
+    filtro->g = cor[1];
+    filtro->b = cor[2];
+
+    return filtro;
+}
+
 void filtroSobel(Imagem *img){
     //AVISO(Filtros.c: Ainda não implementei a função 'filtroSobel'); //Retire esssa mensagem ao implementar a fução
     int altura = obtemAltura(img);
@@ -131,30 +148,62 @@ void filtroSobel(Imagem *img){
             int *gy = gY(novaImg, pos, largura, altura);
             int *gx = gX(novaImg, pos, largura, altura);
 
-            int g[3] = {
+            int cor[3] = {
                 sqrt( (gy[0]*gy[0]) + (gx[0]*gx[0]) ), 
                 sqrt( (gy[1]*gy[1]) + (gx[1]*gx[1]) ),
                 sqrt( (gy[2]*gy[2]) + (gx[2]*gx[2]) ),     
             };
 
-            for(int j=0; j<3; j++){
-                if(g[j] < 0) g[j]=0;
-                if(g[j] > 255) g[j]=255;
-            }
+            Cor *filtro = valorAbsoluto(cor);
 
-            Cor filtro;
-            filtro.r = g[0];
-            filtro.g = g[1];
-            filtro.b = g[2];
-
-            recolorePixel(img, i, l, filtro);
+            recolorePixel(img, i, l, *filtro);
             free(gy);
             free(gx);
+            free(filtro);
         }
     }
 
-
     liberaImagem(novaImg); 
+}
+
+//Verifica se uma posição é válida
+//Retorna true ou false
+bool verificaPosicao(Posicao pos, int altura, int largura){
+    if( (pos.linha >= 0) && (pos.coluna >= 0)){
+        if( (pos.linha < altura) && (pos.coluna < largura))
+            return true;
+    }
+
+    return false;
+}
+
+int *retValLaplace(Posicao pos, Imagem *img){
+    int *cor = calloc(3, sizeof(int));
+    int altura = obtemAltura(img);
+    int largura = obtemLargura(img);
+    
+    int valores[3][3] = {
+        {0, -1, 0},
+        {-1, 4, -1},
+        {0, -1, 0}
+    };
+
+    for(int i=0; i<3; i++){ //Linha
+        for(int j=0; j<3; j++){ //coluna
+            Posicao posMatriz;
+            posMatriz.linha = pos.linha - 1 + i;
+            posMatriz.coluna = pos.coluna - 1 + j;
+            
+            if( verificaPosicao(posMatriz, altura, largura) ){
+                Cor pixel = obtemCorPixel(img, posMatriz.linha, posMatriz.coluna);
+                cor[0] += (pixel.r)*valores[i][j];
+                cor[1] += (pixel.g)*valores[i][j];
+                cor[2] += (pixel.b)*valores[i][j];
+            }
+        }
+    }
+
+    return cor;
 }
 
 /**
@@ -164,29 +213,24 @@ void filtroSobel(Imagem *img){
  */
 void deteccaoBordasLaplace(Imagem *img) {
     //AVISO(Filtros.c: Ainda não implementei a função 'deteccaoBordasLaplace'); //Retire esssa mensagem ao implementar a fução
-    int valores[8] = {
-        0, -1, 0,
-        -1, 0, -1,
-        0, -1, 0,
-    }
-
     int altura = obtemAltura(img);
     int largura = obtemLargura(img);
     Imagem *novaImg = copiaImagem(img);
 
     for (int i = 0;  i < altura; i++) { // Coluna
-        for (int l = 0; l < largura; l++) { // LINHA
+        for (int l = 0 ; l < largura; l++) { // LINHA
+            Posicao pos;
+            pos.linha = i;
+            pos.coluna = l;
 
+            int *cor = retValLaplace(pos, novaImg);
+            Cor *filtro = valorAbsoluto(cor);
 
-            for(int j=0; j<3; j++){
-                if(g[j] < 0) g[j]=0;
-                if(g[j] > 255) g[j]=255;
-            }
-
-            recolorePixel(img, i, l, filtro);
+            recolorePixel(img, i, l, *filtro);
+            free(filtro);
+            free(cor);
         }
     }
-
 
     liberaImagem(novaImg); 
 }
