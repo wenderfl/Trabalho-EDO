@@ -235,6 +235,33 @@ void deteccaoBordasLaplace(Imagem *img) {
     liberaImagem(novaImg); 
 }
 
+// Aplica efeito esverdeado a imagem, similar a uma câmera/tv antiga
+Cor *filtroVerde(Cor corFiltro, int linhas){
+    //Cor corFlltro = obtemCorPixel(img, i, l);
+    float corMedia = (corFiltro.r + corFiltro.g + corFiltro.b)/3;
+    float corFLoat[3] ={corMedia, corMedia ,corMedia };
+
+    //Efeito da linha de tv
+    float valLinha = 0;
+
+    if(linhas%2==0)
+        valLinha = 0.75; 
+    else
+        valLinha = 1.0;
+
+    corFLoat[0] = 0.25*valLinha*corMedia;
+    corFLoat[1] = 1.15*valLinha*corMedia;
+    corFLoat[2] = 0.25*valLinha*corMedia;
+    
+    int cor[3] = {(int)corFLoat[0], (int)corFLoat[1],(int)corFLoat[2]};
+
+    return valorAbsoluto(cor);
+
+    // corFlltro.r = corInt;
+    // corFlltro.g = corInt;
+    // corFlltro.b = corInt;
+}
+
 /**
  * @brief Aplica um filtro personalizado a uma imagem
  * 
@@ -246,10 +273,10 @@ void meuFiltro(Imagem *img){
     int altura = obtemAltura(img);
     int largura = obtemLargura(img);
 
-    float centroX = largura/2;
-    float centroY = altura/2;
+    float centroX = largura/2.0;
+    float centroY = altura/2.0;
 
-    float valEstica = 0,35;
+    float valEstica = 0.35;
 
     Imagem *novaImg = copiaImagem(img);
 
@@ -257,36 +284,34 @@ void meuFiltro(Imagem *img){
         for (int l = 0 ; l < largura; l++) { // LINHA
 
             // distancias do centro da imagem
-            float distCentroY = (centroY - i) / centroY;
-            float distCentroX = (centroX - l) / centroX;
-            // if(distCentroY<0)
-            //     distCentroY = distCentroY*(-1);
-            // if(distCentroX<0)
-            //     distCentroX = distCentroX*(-1);
-
+            float distCentroY = (i - centroY) / centroY;
+            float distCentroX = (l - centroX) / centroX;
+ 
             // valor do efeito
-            float esticamento = 1 + valEstica*( (distCentroY*distCentroY) + (distCentroX*distCentroX)); 
+            float esticamento = 1.0 + valEstica*( (distCentroY*distCentroY) + (distCentroX*distCentroX)); 
             
             //Posições
             float pY =  centroY + (distCentroY*esticamento)*centroY;
             float pX = centroX + (distCentroX*esticamento)*centroX;
 
             Posicao pos;
-            pos.linha = (int)pX;
-            pos.coluna = (int)pY;
+            pos.linha = (int)pY;
+            pos.coluna = (int)pX;
 
             if( verificaPosicao(pos, altura, largura) ){
-                Cor *filtro = obtemCorPixel(novaImg, pY,pX);
+                Cor filtro = obtemCorPixel(novaImg, pY,pX);
 
-                recolorePixel(img, i, l, *filtro);
-                free(filtro);
+                Cor *corEfeito = filtroVerde(filtro, i);
+
+                recolorePixel(img, i, l, *corEfeito);
+                free(corEfeito);
                // free(cor);
             }else{
-                cor filtro;
+                Cor filtro;
                 filtro.r = 0;
                 filtro.g = 0;
                 filtro.b = 0;
-                recolorePixel(img, i, l, &filtro);
+                recolorePixel(img, i, l, filtro);
             }
 
 
