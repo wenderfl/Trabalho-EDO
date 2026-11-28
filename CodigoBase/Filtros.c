@@ -241,7 +241,57 @@ void deteccaoBordasLaplace(Imagem *img) {
  * @param img Ponteiro para a imagem a ser filtrada
  */
 void meuFiltro(Imagem *img){
-    AVISO(Filtros.c: Ainda não implementei a função 'meuFiltro'); //Retire esssa mensagem ao implementar a fução
+    //AVISO(Filtros.c: Ainda não implementei a função 'meuFiltro'); //Retire esssa mensagem ao implementar a fução
 
-    // Com você :)
+    int altura = obtemAltura(img);
+    int largura = obtemLargura(img);
+
+    float centroX = largura/2;
+    float centroY = altura/2;
+
+    float valEstica = 0,35;
+
+    Imagem *novaImg = copiaImagem(img);
+
+    for (int i = 0;  i < altura; i++) { // Coluna
+        for (int l = 0 ; l < largura; l++) { // LINHA
+
+            // distancias do centro da imagem
+            float distCentroY = (centroY - i) / centroY;
+            float distCentroX = (centroX - l) / centroX;
+            // if(distCentroY<0)
+            //     distCentroY = distCentroY*(-1);
+            // if(distCentroX<0)
+            //     distCentroX = distCentroX*(-1);
+
+            // valor do efeito
+            float esticamento = 1 + valEstica*( (distCentroY*distCentroY) + (distCentroX*distCentroX)); 
+            
+            //Posições
+            float pY =  centroY + (distCentroY*esticamento)*centroY;
+            float pX = centroX + (distCentroX*esticamento)*centroX;
+
+            Posicao pos;
+            pos.linha = (int)pX;
+            pos.coluna = (int)pY;
+
+            if( verificaPosicao(pos, altura, largura) ){
+                Cor *filtro = obtemCorPixel(novaImg, pY,pX);
+
+                recolorePixel(img, i, l, *filtro);
+                free(filtro);
+               // free(cor);
+            }else{
+                cor filtro;
+                filtro.r = 0;
+                filtro.g = 0;
+                filtro.b = 0;
+                recolorePixel(img, i, l, &filtro);
+            }
+
+
+        }
+    }
+
+    liberaImagem(novaImg); 
 }
