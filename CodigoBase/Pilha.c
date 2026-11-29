@@ -39,11 +39,31 @@ Pilha *criaPilha() {
  * @param pilha Ponteiro para a pilha a ser liberada
  */
 void liberaPilha(Pilha *pilha) {
-    AVISO(Pilha.c : Ainda não implementei a função 'liberaPilha');
-
+    //AVISO(Pilha.c : Ainda não implementei a função 'liberaPilha');
     // Com você :)
+    if(pilha==NULL)
+        return;
 
+    No *aux = pilha->inicio;
+    No *atual = pilha->inicio;
 
+    for(int i =0; i< pilha->n; i++){
+        pilha->inicio = pilha->inicio->proximo;
+        liberaImagem(atual->imagem);
+        free(atual);
+
+        atual = pilha->inicio;
+    }
+
+    free(pilha);
+}
+
+No *criaNoPilha(Imagem *img) {
+    No *novoNo = malloc(sizeof(No));
+    novoNo->imagem = img;
+    novoNo->proximo=NULL;
+
+    return novoNo;
 }
 
 /**
@@ -60,11 +80,20 @@ void liberaPilha(Pilha *pilha) {
  * Exemplo de uso seguro: pushPilha(pilha, copiaImagem(imagemAtual));
  */
 void pushPilha(Pilha *pilha, Imagem *img) {
-    AVISO(Pilha.c : Ainda não implementei a função 'pushPilha');
-
+    //AVISO(Pilha.c : Ainda não implementei a função 'pushPilha');
     // Com você :)
+    if(pilha==NULL)
+        return;
 
-
+    if(pilha->n == 0){
+        pilha->inicio = criaNoPilha(img);
+        pilha->n +=1;
+    }else{
+        No *aux = pilha->inicio;
+        pilha->inicio = criaNoPilha(img);
+        pilha->n +=1;
+        pilha->inicio->proximo = aux;
+    }
 }
 
 /**
@@ -74,11 +103,21 @@ void pushPilha(Pilha *pilha, Imagem *img) {
  */
 void popPilha(Pilha *pilha) {
     /* ATENÇÃO: não se esqueça de liberar a imagem alocada */
-    AVISO(Pilha.c : Ainda não implementei a função 'popPilha');
+    //AVISO(Pilha.c : Ainda não implementei a função 'popPilha');
+    if(pilhaVazia(pilha)){
+        return;
+    }
+    
+    No *aux = pilha->inicio;
 
-    // Com você :)
+    if(pilha->n == 1)
+        pilha->inicio = NULL;
+    else
+        pilha->inicio = aux->proximo;
 
-
+    pilha->n -=1;
+    liberaImagem(aux->imagem);
+    free(aux);
 }
 
 /**
@@ -88,12 +127,14 @@ void popPilha(Pilha *pilha) {
  * @return Imagem* Ponteiro para a imagem do topo da pilha
  */
 Imagem *topPilha(Pilha *pilha){
-    AVISO(Pilha.c : Ainda não implementei a função 'topPilha');
-
+    //AVISO(Pilha.c : Ainda não implementei a função 'topPilha');
     // Com você :)
+    if(pilha==NULL)
+        return NULL;
+    else if(pilha->n>0)
+        return pilha->inicio->imagem;
 
     return NULL;
-
 }
 
 /**

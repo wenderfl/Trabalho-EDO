@@ -24,6 +24,12 @@ Lista *criaLista() {
 void liberaLista(Lista* lista) {
     AVISO(Lista.c : Ainda não implementei a função 'liberaLista'); // Retire esssa mensagem ao implementar a fução
 
+    if(lista==NULL) 
+        return;
+    if(lista->)
+
+
+
     // Com você :)
 
 

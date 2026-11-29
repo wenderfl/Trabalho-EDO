@@ -285,10 +285,13 @@ void sairCallback(GtkWidget *widget, gpointer data) {
 
 void desfazerCallback(GtkWidget *widget, gpointer data) {
 #if ETAPA >= 3
-    AVISO("UI.c: Ainda não implementei a função 'desfazerCallback'");
+    //AVISO("UI.c: Ainda não implementei a função 'desfazerCallback'");
     if (pilhaDesfazer && !pilhaVazia(pilhaDesfazer)) {
         // Com você :)
-
+        liberaImagem(imagemAtual);
+        imagemAtual = copiaImagem(topPilha(pilhaDesfazer));
+        popPilha(pilhaDesfazer);
+        
         atualizaDisplay();
     }
 
@@ -299,8 +302,9 @@ void filtroEscalaCinzaCallback(GtkWidget *widget, gpointer data) {
     if (!imagemAtual)
         return;
 #if ETAPA >= 3
-    AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'filtroEscalaCinzaCallback'");
+    //AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'filtroEscalaCinzaCallback'");
     // Com você :)
+    pushPilha(pilhaDesfazer, copiaImagem(imagemAtual));
 
 #endif
     escalaDeCinzaImagem(imagemAtual);
@@ -311,8 +315,9 @@ void deteccaoBordasLaplaceCallback(GtkWidget *widget, gpointer data){
     if (!imagemAtual)
         return;
 #if ETAPA >= 3
-    AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'deteccaoBordasLaplaceCallback'");
+    //AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'deteccaoBordasLaplaceCallback'");
     // Com você :)
+    pushPilha(pilhaDesfazer, copiaImagem(imagemAtual));
 
 #endif
     deteccaoBordasLaplace(imagemAtual);
@@ -323,8 +328,9 @@ void filtroSobelCallback(GtkWidget *widget, gpointer data){
     if (!imagemAtual)
         return;
 #if ETAPA >= 3
-    AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'filtroSobelCallback'");
+    //AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'filtroSobelCallback'");
     // Com você :)
+    pushPilha(pilhaDesfazer, copiaImagem(imagemAtual));
 
 #endif
     filtroSobel(imagemAtual);
@@ -335,8 +341,9 @@ void meuFiltroCallback(GtkWidget *widget, gpointer data){
     if (!imagemAtual)
         return;
 #if ETAPA >= 3
-    AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'meuFiltroCallback'");
+    //AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'meuFiltroCallback'");
     // Com você :)
+    pushPilha(pilhaDesfazer, copiaImagem(imagemAtual));
 
 #endif
     meuFiltro(imagemAtual);
@@ -347,8 +354,9 @@ void imagemOriginalCallback(GtkWidget *widget, gpointer data) {
     if (!imagemOriginal)
         return;
 #if ETAPA >= 3
-    AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'imagemOriginalCallback'");
+    //AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'imagemOriginalCallback'");
     // Com você :)
+    pushPilha(pilhaDesfazer, copiaImagem(imagemAtual));
 
 #endif
     // Libera a imagem atual antes de copiar
@@ -396,8 +404,9 @@ void aplicarAlteracoes() {
     if(!imagemPreVisualizacao)
         return;
 #if ETAPA >= 3
-    AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'aplicarAlteracoes'");
+    //AVISO("UI.c: Não inclui uma cópia da imagem atual na pilha de desfazer na função 'aplicarAlteracoes'");
     // Com você :)
+    pushPilha(pilhaDesfazer, copiaImagem(imagemAtual));
 
 #endif
     liberaImagem(imagemAtual);
