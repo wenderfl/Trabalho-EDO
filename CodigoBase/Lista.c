@@ -22,17 +22,33 @@ Lista *criaLista() {
  * @param lista Ponteiro para a lista a ser liberada
  */
 void liberaLista(Lista* lista) {
-    AVISO(Lista.c : Ainda não implementei a função 'liberaLista'); // Retire esssa mensagem ao implementar a fução
+    //AVISO(Lista.c : Ainda não implementei a função 'liberaLista'); // Retire esssa mensagem ao implementar a fução
 
     if(lista==NULL) 
         return;
-    if(lista->)
+    if(lista->tamanho==0){
+        free(lista); 
+        return;
+    }
+    
+    No *aux = lista->inicio;
+    for(int i=0; i< lista->tamanho; i++){
+        lista->inicio = aux->proximo;
 
+        free(aux);
+        aux = lista->inicio;
+    }
+    free(lista);
+}
 
+// Cria um novo Nó
+No *criaNoLista(Posicao pos){
+    No *no = malloc(sizeof(No));
 
-    // Com você :)
+    no->pos = pos;
+    no->proximo = NULL;
 
-
+    return no;
 }
 
 /**
@@ -42,11 +58,24 @@ void liberaLista(Lista* lista) {
  * @param pos Posição a ser inserida
  */
 void insereLista(Lista *lista, Posicao pos) {
-    AVISO(Lista.c : Ainda não implementei a função 'insereLista'); // Retire esssa mensagem ao implementar a fução
-
+    //AVISO(Lista.c : Ainda não implementei a função 'insereLista'); // Retire esssa mensagem ao implementar a fução
     // Com você :)
-
-
+    if(lista==NULL) 
+       return;
+    if(lista->tamanho==0){
+        No *no = criaNoLista(pos);
+        lista->inicio = no;
+        lista->fim = no;
+        lista->tamanho +=1;
+        return;
+    }
+    
+    No *aux = lista->fim;
+    No *no = criaNoLista(pos);
+    
+    aux->proximo = no;
+    lista->tamanho +=1;
+    lista->fim = no;
 }
 
 /**
@@ -56,11 +85,17 @@ void insereLista(Lista *lista, Posicao pos) {
  * @param origem Lista de origem
  */
 void appendLista(Lista *destino, const Lista *origem){
-    AVISO(Lista.c : Ainda não implementei a função 'appendLista'); // Retire esssa mensagem ao implementar a fução
-
+    //AVISO(Lista.c : Ainda não implementei a função 'appendLista'); // Retire esssa mensagem ao implementar a fução
     //Com você :)
+    if(origem==NULL)
+        return;
 
+    No *copia = origem->inicio;
+    for(int i=0; i < origem->tamanho; i++){
+        insereLista(destino, copia->pos);
 
+        copia = copia->proximo;
+    }
 }
 
 /**

@@ -27,6 +27,8 @@ void imprimeLista(const Lista *lista);
 
 bool listaVazia(const Lista *lista);
 
+No *criaNoLista(Posicao pos);
+
 int tamanhoLista(const Lista *lista);
 
 
